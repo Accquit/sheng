@@ -1,0 +1,184 @@
+.trainer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.trainer-header h2 {
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.trainer-grid {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.character-list {
+  padding: 24px;
+  height: auto;
+}
+
+.section-title {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.grid-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.char-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.char-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.char-btn.active {
+  background: rgba(0, 255, 136, 0.1);
+  border-color: rgba(0, 255, 136, 0.3);
+  box-shadow: 0 0 16px rgba(0, 255, 136, 0.1);
+}
+
+.char-symbol {
+  font-size: 2rem;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.char-btn.active .char-symbol {
+  color: var(--success);
+}
+
+.char-pinyin {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.canvas-section {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.char-info {
+  text-align: center;
+}
+
+.main-char {
+  font-size: 4rem;
+  line-height: 1;
+  margin-bottom: 8px;
+  color: transparent; /* visually hidden if we want, but looks cool shaded */
+  text-shadow: 0 0 20px rgba(255,255,255,0.1);
+}
+
+.pinyin-meaning {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem;
+}
+
+.pinyin {
+  color: var(--success);
+  font-weight: 500;
+}
+
+.dot {
+  color: var(--text-muted);
+}
+
+.meaning {
+  color: var(--text-main);
+}
+
+.writer-container {
+  background: rgba(0,0,0,0.4);
+  border-radius: 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background grid for canvas */
+.writer-container::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 150px 150px, 150px 150px, 150px 150px, 150px 150px;
+  background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+  pointer-events: none;
+}
+.writer-container::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: linear-gradient(45deg, transparent 49%, rgba(255,255,255,0.05) 50%, transparent 51%), linear-gradient(-45deg, transparent 49%, rgba(255,255,255,0.05) 50%, transparent 51%);
+  background-size: 300px 300px;
+  pointer-events: none;
+}
+
+
+.controls {
+  display: flex;
+  gap: 16px;
+}
+
+button.secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button.secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.success-banner {
+  background: rgba(0, 255, 136, 0.1);
+  border: 1px solid rgba(0, 255, 136, 0.3);
+  padding: 12px 24px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--success);
+  font-weight: 500;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

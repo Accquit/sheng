@@ -1,0 +1,92 @@
+.visualizer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.visualizer-header h2 {
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.tone-selector {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  background: rgba(0,0,0,0.2);
+  padding: 8px;
+  border-radius: 12px;
+}
+
+.tone-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  padding: 12px;
+  font-size: 1.1rem;
+  transition: all 0.2s ease;
+}
+
+.tone-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+}
+
+.tone-btn.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--tone-color);
+  border-color: var(--tone-color);
+  box-shadow: 0 0 16px var(--tone-color)40;
+}
+
+.canvas-wrapper {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(20,20,25,0.8) 0%, rgba(10,10,15,0.8) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.visualizer-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.canvas-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  gap: 16px;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+}
+
+.pulse-icon {
+  animation: pulse 2s infinite ease-in-out;
+  color: var(--tone-1);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 1; filter: drop-shadow(0 0 12px var(--tone-1)); }
+  100% { transform: scale(1); opacity: 0.8; }
+}
